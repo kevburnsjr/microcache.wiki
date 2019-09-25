@@ -1,4 +1,4 @@
-TTL specifies a default ttl for cached responses.
+TTL specifies a default expiration time for cached responses. When the global ttl is set to 10 seconds, any cacheable response will be considered fresh for 10 seconds.
 
 Config Parameter: TTL
 ```go
