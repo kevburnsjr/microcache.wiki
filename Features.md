@@ -1,5 +1,5 @@
 
-* [TTL](features/ttl)
+* [TTL](Features/ttl)
 * Timeout
 * Collapsed Forwarding
 * Stale While Revalidate
