@@ -1,4 +1,4 @@
-TTL specifies a default expiration time for cached responses. When the global ttl is set to 10 seconds, any cacheable response will be considered fresh for 10 seconds.
+TTL specifies a default expiration time for cached responses. When the global ttl is set to 10 seconds, the expiration time for any cacheable response will be set to 10 seconds in the future by default.
 
 Config Parameter: TTL
 ```go
@@ -6,11 +6,20 @@ microcache.New(microcache.Config{
 	TTL: 10 * time.Second,
 })
 ```
-Response Header: microcache-ttl
+
+The default ttl can be overridden on a per-request basis with the response header `microcache-ttl` (seconds)
+
 ```go
 w.Header().Set("microcache-ttl", "10")
 ```
 
-Recommended: 10 seconds  
-Default: 0
+The default ttl is 0, meaning that your app must explicitly respond with a ttl header in order for the response to be considered cacheable unless this value is changed.
+
+ 
+|                      |                |               |
+|----------------------|----------------|---------------|
+| **Config Parameter** | TTL            | time.Duration |
+| **Response Header**  | microcache-ttl | int (seconds) |
+| **Default**          | 0              |               |
+| **Recommended**      | 10s            |               |
 
