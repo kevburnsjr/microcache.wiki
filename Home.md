@@ -1,3 +1,1 @@
 # Microcache
-
-[Features](Features)
