@@ -13,8 +13,7 @@ The default ttl can be overridden on a per-request basis with the response heade
 w.Header().Set("microcache-ttl", "10")
 ```
 
-The default ttl is 0, meaning that your app must explicitly respond with a ttl header in order for the response to be considered cacheable unless this value is changed.
-
+The default ttl is 0, meaning that your app must explicitly respond with a ttl header in order for the response to be considered fresh for any period of time. A ttl of 0 may still be useful, as it can be used with stale-while-revalidate to serve many concurrent requests while polling serially to update hot items in the background.
  
 |                      |                |               |
 |----------------------|----------------|---------------|
